@@ -7,10 +7,12 @@ They start Atlantis, open pull requests, plan and apply them for real (with `ter
 | Tests | What they cover | What they need from Atlantis |
 | --- | --- | --- |
 | [`bitbucket-cloud/mergeable`](bitbucket-cloud/mergeable.test.ts) | The `mergeable` requirement | [#7130](https://github.com/runatlantis/atlantis/pull/7130) |
-| [`bitbucket-cloud/merge-queue`](bitbucket-cloud/merge-queue.test.ts) | Merge queues | [#7130](https://github.com/runatlantis/atlantis/pull/7130) |
-| [`bitbucket-cloud/stopped-builds`](bitbucket-cloud/stopped-builds.test.ts) | Builds that were cancelled | A change on top of #7130, no pull request yet |
+| [`bitbucket-cloud/merge-queue`](bitbucket-cloud/merge-queue.test.ts) | Merge queues | [#7130](https://github.com/runatlantis/atlantis/pull/7130) and [felipecrs/atlantis#3](https://github.com/felipecrs/atlantis/pull/3) |
+| [`bitbucket-cloud/stopped-builds`](bitbucket-cloud/stopped-builds.test.ts) | Builds that were cancelled | [felipecrs/atlantis#2](https://github.com/felipecrs/atlantis/pull/2), on top of #7130 |
 | [`bitbucket-cloud/webhooks`](bitbucket-cloud/webhooks.test.ts) | Webhooks, delivered for real | [#7130](https://github.com/runatlantis/atlantis/pull/7130) |
-| [`bitbucket-server/mergeable`](bitbucket-server/mergeable.test.ts) | The `mergeable` requirement | [#7130](https://github.com/runatlantis/atlantis/pull/7130) |
+| [`bitbucket-server/mergeable`](bitbucket-server/mergeable.test.ts) | The `mergeable` requirement | [felipecrs/atlantis#6](https://github.com/felipecrs/atlantis/pull/6), on top of #7130 |
+
+The ones in `felipecrs/atlantis` are drafts that I'll open upstream later.
 
 Bitbucket Cloud and Bitbucket Server (Data Center) are different products, with different APIs and merge checks. So nothing is shared between their tests. See [bitbucket-cloud](bitbucket-cloud/README.md) and [bitbucket-server](bitbucket-server/README.md) for what each of them needs.
 

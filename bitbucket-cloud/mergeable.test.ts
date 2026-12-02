@@ -182,6 +182,21 @@ test("failed apply", async () => {
   expect(await atlantis.apply(pr)).toContain(applied);
 });
 
+// Bitbucket only counts the builds of the last commit, so neither should we.
+test("failed build on an earlier commit", async () => {
+  await using atlantis = await start();
+  const pr = await openPR(["p1"]);
+  await pr.build("ci", "FAILED");
+  await changeBase("p2");
+  await pr.update();
+  await atlantis.plan(pr);
+  await failApply.write("");
+  expect(await atlantis.apply(pr)).toContain("local-exec provisioner error");
+  await failApply.delete();
+  await atlantis.plan(pr);
+  expect(await atlantis.apply(pr)).toContain(applied);
+});
+
 // The last one, since it changes the restrictions.
 test("not enforced", async () => {
   await enforced[Symbol.asyncDispose]();
